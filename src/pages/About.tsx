@@ -40,7 +40,7 @@ function About() {
     },
     {
       title: "Languages",
-      items: ["Python"],
+      items: ["Python", "SQL"],
     },
     {
       title: "APIs & Backend",
@@ -48,7 +48,7 @@ function About() {
     },
     {
       title: "Tools",
-      items: ["Git", "Excel Macros"],
+      items: ["Power Query", "Excel VBA Macros", "Git"],
     },
   ]
 
