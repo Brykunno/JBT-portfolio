@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/button'
 import { ArrowDown, Download } from 'lucide-react'
 import Typewriter from "typewriter-effect"
+import { DataPipeline, HeroStats } from "@/components/data-pipeline"
 
 function Hero() {
   const downloadCV=()=>{
@@ -44,7 +45,7 @@ const socials = [{
 },
 ]
   return (
-    <div>
+    <div className='pt-16 md:pt-10'>
 
 
       <div className='flex flex-1 justify-center'>
@@ -108,7 +109,7 @@ const socials = [{
   '
 >
   <a href={item.link} target="_blank" rel="noopener noreferrer" className='flex justify-center items-center'>
-    <img src={item.image} alt={item.name} height="24" width="24" />
+    <img src={item.image} alt={item.name} title={item.name} height="24" width="24" />
   </a>
 </div>
 )
@@ -118,6 +119,9 @@ const socials = [{
         </div>
       </div>
 
+
+      <DataPipeline />
+      <HeroStats />
 
       {/* <div className='flex flex-1 justify-center '>
   <div className='bg-blue-500 h-[500px] w-[500px] rounded-[50%]'>
