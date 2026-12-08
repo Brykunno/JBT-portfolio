@@ -31,6 +31,10 @@ function NavigationBar() {
       link: "#about"
     },
     {
+      name: "Experience",
+      link: "#experience"
+    },
+    {
       name: "Projects",
       link: "#projects"
     },
@@ -83,7 +87,7 @@ function NavigationBar() {
                {
           navItem.map((item)=>{
             return(
-              <div className='flex py-2 ps-3 hover:bg-accent'>
+              <div key={item.name} className='flex py-2 ps-3 hover:bg-accent'>
 
             
               <DrawerClose asChild key={item.name}>

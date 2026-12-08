@@ -9,6 +9,7 @@ import About from './pages/About'
 import { ArrowUp } from 'lucide-react'
 import Projects from './pages/Projects'
 import Contact from './pages/Contact'
+import Experience from './pages/Experience'
 
 import { motion } from "motion/react";
 import { AnimatePresence } from 'motion/react'
@@ -40,6 +41,10 @@ page:<Hero/>
   {
   id:"about",
 page:<About/>
+ },
+  {
+  id:"experience",
+page:<Experience/>
  },
   {
   id:"projects",
