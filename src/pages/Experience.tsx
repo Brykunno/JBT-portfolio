@@ -2,10 +2,21 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { BarChart3, GraduationCap } from "lucide-react"
 import { motion } from "motion/react"
 
+// Employer intentionally not named on the site (Bryan's request).
 const experience = [
   {
+    role: "Data Analyst",
+    location: "San Carlos City, Pangasinan",
+    period: "November 2025 – Present",
+    points: [
+      "Create reports for a banking client",
+      "Clean and prepare data for reporting",
+      "Automate report creation with VBA macros and Power Query",
+      "Query data with SQL",
+    ],
+  },
+  {
     role: "Data Analyst Intern",
-    company: "S.P. Madrid & Associates",
     location: "San Carlos City, Pangasinan",
     period: "February 2025 – June 2025",
     points: [
@@ -44,7 +55,7 @@ function Experience() {
 
       <div className="flex flex-col gap-4">
         {experience.map((job) => (
-          <Card key={job.role + job.company} className="bg-gradient-to-br from-primary/10 to-accent/10 border-none shadow-lg">
+          <Card key={job.role + job.period} className="bg-gradient-to-br from-primary/10 to-accent/10 border-none shadow-lg">
             <CardHeader>
               <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-1">
                 <CardTitle className="text-lg md:text-xl flex items-center gap-2">
@@ -53,7 +64,7 @@ function Experience() {
                 <span className="text-sm text-muted-foreground">{job.period}</span>
               </div>
               <p className="text-sm md:text-base text-chart-2">
-                {job.company} · {job.location}
+                {job.location}
               </p>
             </CardHeader>
             <CardContent>

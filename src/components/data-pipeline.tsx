@@ -2,10 +2,10 @@ import { motion } from "motion/react"
 import { Database, Filter, ShieldCheck, Boxes, Send } from "lucide-react"
 
 // The stages mirror what the CV shows Bryan doing with data:
-// collecting it, cleaning and validating it, modeling it, and serving it through APIs.
+// querying it, cleaning and validating it, modeling it, and serving it through APIs.
 const stages = [
-  { label: "Collect", detail: "Forms & records", icon: Database },
-  { label: "Clean", detail: "Excel · Python", icon: Filter },
+  { label: "Query", detail: "SQL", icon: Database },
+  { label: "Clean", detail: "Power Query", icon: Filter },
   { label: "Validate", detail: "Data validation", icon: ShieldCheck },
   { label: "Model", detail: "MySQL schemas", icon: Boxes },
   { label: "Serve", detail: "REST APIs", icon: Send },
@@ -13,7 +13,7 @@ const stages = [
 
 export function DataPipeline() {
   return (
-    <div className="w-full max-w-4xl mx-auto mt-10 px-2" aria-label="Data pipeline: collect, clean, validate, model, serve">
+    <div className="w-full max-w-4xl mx-auto mt-10 px-2" aria-label="Data pipeline: query, clean, validate, model, serve">
       <div className="flex flex-nowrap items-start justify-center">
         {stages.map((stage, i) => {
           const Icon = stage.icon
