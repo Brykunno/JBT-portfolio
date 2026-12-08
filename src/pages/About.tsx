@@ -22,38 +22,33 @@ function About() {
     logo:string
   }
 
+  // Only data-engineering-relevant skills from the CV.
   const logos:Logos[] = [
     { name:"python", logo:"/icons/python-original.svg" },
     { name:"mysql", logo:"/icons/mysql-original.svg" },
-    { name:"php", logo:"/icons/php-original.svg" },
-    { name:"javascript", logo:"/icons/javascript-original.svg" },
     { name:"django-rest-framework", logo:"/icons/djangorest-plain-wordmark.svg" },
-    { name:"laravel", logo:"/icons/laravel-original.svg" },
-    { name:"react", logo:"/icons/react-original.svg" },
-    { name:"axios", logo:"/icons/axios-plain-wordmark.svg" },
     { name:"git", logo:"/icons/git-original.svg" },
-    { name:"html5", logo:"/icons/html.svg" },
-    { name:"css3", logo:"/icons/css3-original.svg" },
-    { name:"bootstrap", logo:"/icons/bootstrap-original.svg" },
-    { name:"tailwindcss", logo:"/icons/tailwindcss-original.svg" },
   ]
+
+  // Repeated so the short list still fills the marquee track on wide screens.
+  const marqueeLogos = Array.from({ length: 6 }, () => logos).flat()
 
   const skillGroups: { title: string; items: string[] }[] = [
     {
       title: "Data & Databases",
-      items: ["MySQL", "Database Modeling", "Data Cleaning & Validation", "Excel Macros", "Basic Statistics with Python"],
+      items: ["MySQL", "Database Modeling", "Data Cleaning & Validation", "Report Automation", "Basic Statistics with Python"],
     },
     {
       title: "Languages",
-      items: ["Python", "PHP", "JavaScript"],
+      items: ["Python", "SQL"],
     },
     {
-      title: "Backend & APIs",
-      items: ["RESTful API Development", "Django REST Framework", "Laravel", "JWT Authentication"],
+      title: "APIs & Backend",
+      items: ["RESTful API Development", "Django REST Framework"],
     },
     {
-      title: "Frontend & Tools",
-      items: ["React.js", "jQuery", "Axios", "HTML", "CSS", "Bootstrap", "Tailwind", "Git"],
+      title: "Tools",
+      items: ["Streamlit", "Power Query", "Excel VBA Macros", "Git"],
     },
   ]
 
@@ -126,7 +121,7 @@ function About() {
         onMouseEnter={e => (e.currentTarget.style.animationPlayState = "paused")}
         onMouseLeave={e => (e.currentTarget.style.animationPlayState = "running")}
       >
-        {[...logos, ...logos].map((item, index) => (
+        {marqueeLogos.map((item, index) => (
           <Tooltip key={`${item.name}-${index}`}>
            <TooltipTrigger><Card className="flex-shrink-0 w-28 p-4 cursor-pointer hover:translate-y-[-3px] hover:shadow-2xl shadow-accent-foreground hover:ring-1  transition ease-in duration-200" key={`${item.name}-${index}}`}>
             <CardContent className="p-0 flex justify-center items-center">
