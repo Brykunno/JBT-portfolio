@@ -8,7 +8,7 @@ const stages = [
   { label: "Clean", detail: "Power Query", icon: Filter },
   { label: "Validate", detail: "Data validation", icon: ShieldCheck },
   { label: "Model", detail: "MySQL schemas", icon: Boxes },
-  { label: "Serve", detail: "REST APIs", icon: Send },
+  { label: "Serve", detail: "Streamlit · APIs", icon: Send },
 ]
 
 export function DataPipeline() {

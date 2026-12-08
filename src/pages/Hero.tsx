@@ -83,7 +83,7 @@ const socials = [{
             <h1 className='md:text-4xl text-lg text-chart-2'>Hi, I'm<span className='font-bold text-chart-1'> John Bryan Tisado</span></h1>
             <h2 className='md:text-4xl text-lg text-chart-2'><span className='font-bold text-chart-1'>Data Analyst</span> building toward <span className='font-bold text-chart-1'>Data Engineering</span></h2>
             <p className='mt-4 max-w-2xl mx-auto text-sm md:text-lg text-muted-foreground'>
-              I clean, validate and report on data, and I build the databases and RESTful APIs that move it.
+              I clean and report on data, automate reporting with Python and Streamlit, and build the databases and RESTful APIs that move it.
               BS Information Technology, Magna Cum Laude.
             </p>
               <div className='flex justify-center mt-3 gap-3'>

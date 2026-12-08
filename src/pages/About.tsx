@@ -78,7 +78,7 @@ function About() {
           </CardHeader>
           <CardContent>
             <p className="text-sm md:text-lg text-muted-foreground text-left md:text-center">
-              I'm a Data Analyst growing into Data Engineering. For over a year I've been creating reports for a banking client: cleaning the data, querying it with SQL, and automating report creation with Power Query and VBA macros. That work started with an internship where I analyzed debtor and collection data and built Excel macro reports to track agent productivity and collection performance.
+              I'm a Data Analyst growing into Data Engineering. For over a year I've been creating reports for a banking client: cleaning the data, querying it with SQL, and automating report creation with Python and Streamlit, Power Query and VBA macros. That work started with an internship where I analyzed debtor and collection data and built Excel macro reports to track agent productivity and collection performance.
             </p>
             <p className="text-sm md:text-lg text-muted-foreground mt-4 text-left md:text-center">
               Before that, I spent my BS Information Technology degree (Magna Cum Laude) building the systems that produce and serve data: designing MySQL database models, writing RESTful APIs in Django REST Framework and Laravel, and enforcing data validation at the point of entry. I want to bring both sides together by building reliable, well-modeled data pipelines.

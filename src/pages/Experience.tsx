@@ -11,7 +11,7 @@ const experience = [
     points: [
       "Create reports for a banking client",
       "Clean and prepare data for reporting",
-      "Automate report creation with VBA macros and Power Query",
+      "Automate report creation with Python and Streamlit, plus VBA macros and Power Query in Excel",
       "Query data with SQL",
     ],
   },
