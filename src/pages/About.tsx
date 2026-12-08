@@ -36,7 +36,7 @@ function About() {
   const skillGroups: { title: string; items: string[] }[] = [
     {
       title: "Data & Databases",
-      items: ["MySQL", "Database Modeling", "Data Cleaning & Validation", "Basic Statistics with Python"],
+      items: ["MySQL", "Database Modeling", "Data Cleaning & Validation", "Report Automation", "Basic Statistics with Python"],
     },
     {
       title: "Languages",
@@ -48,7 +48,7 @@ function About() {
     },
     {
       title: "Tools",
-      items: ["Power Query", "Excel VBA Macros", "Git"],
+      items: ["Streamlit", "Power Query", "Excel VBA Macros", "Git"],
     },
   ]
 
