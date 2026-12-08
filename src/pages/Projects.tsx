@@ -5,8 +5,8 @@ const projects = [
   {
     title: "Quexgen",
     description:
-      "Developed a full-stack web application for AI-powered exam generation aligned with Bloom’s Taxonomy, featuring scalable REST APIs (Django REST Framework, MySQL), a dynamic React.js frontend, secure JWT authentication with Axios integration, and AI-driven question generation tailored to cognitive levels for effective assessments.",
-    tags: ["react", "tailwind", "django rest framework", "mysql"],
+      "An AI-powered exam generator aligned with Bloom’s Taxonomy. I built scalable RESTful APIs in Django REST Framework, managed data storage in MySQL, and secured access with JWT. A React.js frontend talks to the API through Axios, and AI-based question generation is tailored to each cognitive level for effective learning assessment.",
+    tags: ["django rest framework", "mysql", "jwt", "react"],
     content: "/quexgen/login.png",
     deployed: true,
     preview: "https://quexgen.online/",
@@ -15,7 +15,7 @@ const projects = [
   {
     title: "Alumni Tracer System",
     description:
-      "Collaborated with a team to develop an API-based Alumni Tracer System using Laravel, focusing on backend development with RESTful APIs, database design, and JSON endpoints for seamless frontend integration.",
+      "An API-based system for tracking alumni, built with two other programmers. I owned the Laravel backend: designing and implementing the database models and relationships for alumni tracking, and building RESTful endpoints that deliver JSON responses to the frontend.",
     tags: ["laravel", "react", "tailwind", "mysql"],
     content: "/alumni-tracer/login-page.png",
     deployed: false,
@@ -39,10 +39,10 @@ const projects = [
   },
 
   {
-    title: "Faculty Appointment System",
+    title: "Faculty Scheduling System",
     description:
-      "Developed a Faculty Scheduling System using PHP, jQuery, MySQL, and Bootstrap with automated schedule generation, conflict detection, role-based access, and a responsive interface for managing faculty availability.",
-    tags: ["php", "mysql", "bootstrap"],
+      "Automated class schedule generation and conflict detection for faculty assignments, built on PHP, jQuery, MySQL and Bootstrap, with role-based access for administrators and faculty and a responsive interface for managing schedules and availability.",
+    tags: ["php", "mysql", "jquery", "bootstrap"],
     content: "/facultyscheduling/login-page.png",
     deployed: false,
     preview: [
@@ -65,7 +65,7 @@ const projects = [
   {
     title: "Crime Reporting System",
     description:
-      "Developed a Crime Reporting System for the City of San Carlos using PHP, Bootstrap, and MySQL, featuring a responsive interface, secure form validation, and role-based access control.",
+      "A school project for the City of San Carlos built with PHP, Bootstrap and MySQL. Form validation keeps incoming report data clean and secure, and role-based access control manages user permissions.",
     tags: ["php", "mysql", "bootstrap"],
     content: "/ocrs/login-page.png",
     deployed: false,
@@ -90,6 +90,9 @@ const projects = [
       <h1 className='text-4xl font-bold mb-5 text-center'>
           MY PROJECTS
       </h1>
+      <p className='text-center text-muted-foreground max-w-2xl mx-auto px-4 mb-2'>
+        Systems where I designed the data model, validated the data coming in, and served it through APIs.
+      </p>
       <div className='max-w-screen'>
 
 

@@ -23,65 +23,37 @@ function About() {
   }
 
   const logos:Logos[] = [
+    { name:"python", logo:"/icons/python-original.svg" },
+    { name:"mysql", logo:"/icons/mysql-original.svg" },
+    { name:"php", logo:"/icons/php-original.svg" },
+    { name:"javascript", logo:"/icons/javascript-original.svg" },
+    { name:"django-rest-framework", logo:"/icons/djangorest-plain-wordmark.svg" },
+    { name:"laravel", logo:"/icons/laravel-original.svg" },
+    { name:"react", logo:"/icons/react-original.svg" },
+    { name:"axios", logo:"/icons/axios-plain-wordmark.svg" },
+    { name:"git", logo:"/icons/git-original.svg" },
+    { name:"html5", logo:"/icons/html.svg" },
+    { name:"css3", logo:"/icons/css3-original.svg" },
+    { name:"bootstrap", logo:"/icons/bootstrap-original.svg" },
+    { name:"tailwindcss", logo:"/icons/tailwindcss-original.svg" },
+  ]
+
+  const skillGroups: { title: string; items: string[] }[] = [
     {
-      name:"html5",
-      logo: "/icons/html.svg"
-    },
-      {
-      name:"css3",
-      logo: "/icons/css3-original.svg"
-    },
-         {
-      name:"javascript",
-      logo: "/icons/javascript-original.svg"
-    },
-         {
-      name:"bootstrap",
-      logo: "/icons/bootstrap-original.svg"
-    },
-     {
-      name:"tailwindcss",
-      logo: "/icons/tailwindcss-original.svg"
-    },
-         {
-      name:"react",
-      logo: "/icons/react-original.svg"
-    },
-       {
-      name:"typescript",
-      logo: "/icons/typescript-original.svg"
+      title: "Data & Databases",
+      items: ["MySQL", "Database Modeling", "Data Cleaning & Validation", "Excel Macros", "Basic Statistics with Python"],
     },
     {
-      name:"php",
-      logo: "/icons/php-original.svg"
+      title: "Languages",
+      items: ["Python", "PHP", "JavaScript"],
     },
     {
-      name:"python",
-      logo: "/icons/python-original.svg"
-    },
-     {
-      name:"mysql",
-      logo: "/icons/mysql-original.svg"
-    },
-      {
-      name:"laravel",
-      logo: "/icons/laravel-original.svg"
-    },
-      {
-      name:"django-rest-framework",
-      logo: "/icons/djangorest-plain-wordmark.svg"
+      title: "Backend & APIs",
+      items: ["RESTful API Development", "Django REST Framework", "Laravel", "JWT Authentication"],
     },
     {
-      name:"axios",
-      logo: "/icons/axios-plain-wordmark.svg"
-    },
-      {
-      name:"postman",
-      logo: "/icons/postman-original.svg"
-    },
-       {
-      name:"git",
-      logo: "/icons/git-original.svg"
+      title: "Frontend & Tools",
+      items: ["React.js", "jQuery", "Axios", "HTML", "CSS", "Bootstrap", "Tailwind", "Git"],
     },
   ]
 
@@ -105,8 +77,11 @@ function About() {
             <CardTitle className='text-lg'>Hey, I'm John Bryan</CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-sm md:text-lg text-muted-foreground">
-              Aspiring Junior Web Developer with a strong foundation in full-stack development using modern technologies such as PHP, Laravel, React.js, and Django REST Framework. Proficient in building scalable RESTful APIs, designing responsive UIs, and implementing secure authentication systems using JWT. Eager to apply clean code principles, optimize performance, and contribute to collaborative agile development environments that prioritize maintainability and user experience.
+            <p className="text-sm md:text-lg text-muted-foreground text-left md:text-center">
+              I'm a Data Analyst growing into Data Engineering. For over a year I've been creating reports for a banking client: cleaning the data, querying it with SQL, and automating report creation with Python and Streamlit, Power Query and VBA macros. That work started with an internship where I analyzed debtor and collection data and built Excel macro reports to track agent productivity and collection performance.
+            </p>
+            <p className="text-sm md:text-lg text-muted-foreground mt-4 text-left md:text-center">
+              Before that, I spent my BS Information Technology degree (Magna Cum Laude) building the systems that produce and serve data: designing MySQL database models, writing RESTful APIs in Django REST Framework and Laravel, and enforcing data validation at the point of entry. I want to bring both sides together by building reliable, well-modeled data pipelines.
             </p>
           </CardContent>
         </Card>
@@ -115,6 +90,23 @@ function About() {
     
      
 
+
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 px-5 mb-6 text-left">
+      {skillGroups.map((group) => (
+        <Card key={group.title} className="border-none shadow-lg bg-card/80">
+          <CardHeader>
+            <CardTitle className="text-base md:text-lg">{group.title}</CardTitle>
+          </CardHeader>
+          <CardContent className="flex flex-wrap gap-2">
+            {group.items.map((skill) => (
+              <span key={skill} className="text-xs md:text-sm bg-chart-5/30 ring-1 ring-chart-3 rounded-xl px-2 py-1">
+                {skill}
+              </span>
+            ))}
+          </CardContent>
+        </Card>
+      ))}
+    </div>
 
     <style>{`
       @keyframes marquee {
@@ -135,7 +127,7 @@ function About() {
         onMouseLeave={e => (e.currentTarget.style.animationPlayState = "running")}
       >
         {[...logos, ...logos].map((item, index) => (
-          <Tooltip>
+          <Tooltip key={`${item.name}-${index}`}>
            <TooltipTrigger><Card className="flex-shrink-0 w-28 p-4 cursor-pointer hover:translate-y-[-3px] hover:shadow-2xl shadow-accent-foreground hover:ring-1  transition ease-in duration-200" key={`${item.name}-${index}}`}>
             <CardContent className="p-0 flex justify-center items-center">
               <img src={item.logo} alt={item.name} className=" h-8 w-8 md:h-12 md:w-12" />

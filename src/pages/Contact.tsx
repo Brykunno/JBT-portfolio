@@ -7,6 +7,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import emailjs from "@emailjs/browser";
 import { toast } from "sonner"
+import { Mail, Linkedin, Github, MapPin, Download } from "lucide-react"
 
 
 function Contact() {
@@ -36,14 +37,54 @@ function Contact() {
     promise.then(() => formRef.current?.reset())
   }
 
+  const details = [
+    { icon: Mail, label: "Email", value: "johnbryantisado@gmail.com", href: "mailto:johnbryantisado@gmail.com" },
+    { icon: Linkedin, label: "LinkedIn", value: "john-bryan-tisado", href: "https://www.linkedin.com/in/john-bryan-tisado-58450b2a9/" },
+    { icon: Github, label: "GitHub", value: "Brykunno", href: "https://github.com/Brykunno" },
+    { icon: MapPin, label: "Location", value: "Pangasinan, Philippines" },
+  ]
+
   return (
-    <div className="px-3">
-  
-    <Card>
+    <div className="px-3 w-full max-w-5xl">
+      <h1 className="text-4xl font-bold my-5 text-center">LET'S WORK TOGETHER</h1>
+      <p className="text-center text-muted-foreground max-w-2xl mx-auto mb-6">
+        Open to data analyst and junior data engineering roles. Send a message or reach me directly.
+      </p>
+    <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
+    <Card className="md:col-span-2 bg-gradient-to-br from-primary/10 to-accent/10 border-none shadow-lg">
+      <CardContent className="flex flex-col gap-5">
+        {details.map((d) => {
+          const Icon = d.icon
+          const body = (
+            <div className="flex items-center gap-3">
+              <div className="h-10 w-10 rounded-lg bg-card ring-1 ring-chart-3 flex items-center justify-center shrink-0">
+                <Icon className="h-5 w-5 text-chart-1" />
+              </div>
+              <div className="min-w-0">
+                <p className="text-xs text-muted-foreground">{d.label}</p>
+                <p className="text-sm md:text-base font-bold break-all">{d.value}</p>
+              </div>
+            </div>
+          )
+          return d.href ? (
+            <a key={d.label} href={d.href} target="_blank" rel="noopener noreferrer" className="hover:translate-x-1 transition-transform">
+              {body}
+            </a>
+          ) : (
+            <div key={d.label}>{body}</div>
+          )
+        })}
+        <a href="/John Bryan Tisado CV.pdf" download="John Bryan Tisado CV.pdf" className="mt-2">
+          <Button variant="outline" className="w-full cursor-pointer">Download CV <Download /></Button>
+        </a>
+      </CardContent>
+    </Card>
+
+    <Card className="md:col-span-3">
       <CardContent>
         <form ref={formRef} onSubmit={submitEmail}>
           <div className="mb-3">
-            <h1 className="text-2xl md:text-3xl font-bold">Contact Me</h1>
+            <h2 className="text-2xl md:text-3xl font-bold">Contact Me</h2>
             <p className="text-sm md:text-base">Please fill in the form below to get in touch.</p>
           </div>
 
@@ -74,7 +115,7 @@ function Contact() {
     
       </CardContent>
     </Card>
-        
+    </div>
     </div>
   );
 }

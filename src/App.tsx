@@ -9,6 +9,7 @@ import About from './pages/About'
 import { ArrowUp } from 'lucide-react'
 import Projects from './pages/Projects'
 import Contact from './pages/Contact'
+import Experience from './pages/Experience'
 
 import { motion } from "motion/react";
 import { AnimatePresence } from 'motion/react'
@@ -21,7 +22,8 @@ function App() {
   
     useEffect(()=>{
       const onScroll = () => setScrolled(window.scrollY > 50);
-      window.addEventListener("scroll", onScroll);
+      window.addEventListener("scroll", onScroll, { passive: true });
+      return () => window.removeEventListener("scroll", onScroll);
     },[])
   
 
@@ -40,6 +42,10 @@ page:<Hero/>
   {
   id:"about",
 page:<About/>
+ },
+  {
+  id:"experience",
+page:<Experience/>
  },
   {
   id:"projects",
@@ -80,12 +86,16 @@ page:<Contact/>
               exit={{ opacity: 0 }}
               className="bg-chart-4 fixed right-11 md:right-4 bottom-4 rounded-full transition-all duration-300 ease-in shadow-lg z-50"
             >
-              <a href="#hero">
+              <a href="#hero" aria-label="Back to top">
                 <ArrowUp size={36} />
               </a>
             </motion.div>
           ) : null}
         </AnimatePresence>
+        <footer className="border-t border-border mt-8 py-6 px-4 text-center text-xs md:text-sm text-muted-foreground">
+          <p>© {new Date().getFullYear()} John Bryan Tisado · Data Analyst → Data Engineer · Pangasinan, Philippines</p>
+          <p className="mt-1">Built with React, TypeScript and Tailwind CSS</p>
+        </footer>
         <Toaster />
       </div>
     </ThemeProvider>
