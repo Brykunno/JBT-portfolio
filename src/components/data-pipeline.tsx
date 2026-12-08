@@ -58,13 +58,12 @@ export function DataPipeline() {
 const stats = [
   { value: "1.40", label: "GWA · Magna Cum Laude" },
   { value: "5", label: "Projects built" },
-  { value: "8", label: "Certifications" },
-  { value: "5 mo", label: "Data analyst internship" },
+  { value: "1 yr+", label: "As a data analyst" },
 ]
 
 export function HeroStats() {
   return (
-    <div className="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-3xl mx-auto mt-10 px-2">
+    <div className="grid grid-cols-3 gap-3 max-w-2xl mx-auto mt-10 px-2">
       {stats.map((s, i) => (
         <motion.div
           key={s.label}

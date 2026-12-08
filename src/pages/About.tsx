@@ -81,7 +81,7 @@ function About() {
               I'm a Data Analyst growing into Data Engineering. As a Data Analyst Intern at S.P. Madrid &amp; Associates, I analyzed debtor and collection data to support decision-making, built Excel macro reports to monitor agent productivity and collection performance, and cleaned and validated datasets so the reporting could be trusted.
             </p>
             <p className="text-sm md:text-lg text-muted-foreground mt-4 text-left md:text-center">
-              Before that, I spent my BS Information Technology degree (Magna Cum Laude) building the systems that produce and serve data: designing MySQL database models, writing RESTful APIs in Django REST Framework and Laravel, and enforcing data validation at the point of entry. I've also trained in Python for statistics through DICT. I want to bring both sides together by building reliable, well-modeled data pipelines.
+              Before that, I spent my BS Information Technology degree (Magna Cum Laude) building the systems that produce and serve data: designing MySQL database models, writing RESTful APIs in Django REST Framework and Laravel, and enforcing data validation at the point of entry. I want to bring both sides together by building reliable, well-modeled data pipelines.
             </p>
           </CardContent>
         </Card>

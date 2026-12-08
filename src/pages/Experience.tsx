@@ -1,5 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { BarChart3, GraduationCap, Award } from "lucide-react"
+import { BarChart3, GraduationCap } from "lucide-react"
 import { motion } from "motion/react"
 
 const experience = [
@@ -30,16 +30,6 @@ const education = [
   },
 ]
 
-const certifications = [
-  { name: "Learn Basic Statistics with Python", issuer: "DICT", date: "March 09, 2024" },
-  { name: "Programming for Intermediate Users Using Python", issuer: "DICT", date: "February 25, 2024" },
-  { name: "Programming for Beginners Using Python", issuer: "DICT", date: "February 17, 2024" },
-  { name: "Build Python Web Apps with Flask", issuer: "DICT", date: "March 16, 2024" },
-  { name: "Complete Intro to Web Development, v3", issuer: "FrontendMasters", date: "July 22, 2025" },
-  { name: "PHP Basics", issuer: "FrontendMasters", date: "July 27, 2025" },
-  { name: "UI/UX Masterclass", issuer: "HackerHub", date: "July 29, 2025" },
-  { name: "NCII in Computer System Servicing", issuer: "", date: "December 14, 2025" },
-]
 
 function Experience() {
   return (
@@ -77,7 +67,7 @@ function Experience() {
         ))}
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8">
+      <div className="grid grid-cols-1 gap-4 mt-8">
         <Card className="border-none shadow-lg">
           <CardHeader>
             <CardTitle className="text-lg flex items-center gap-2">
@@ -96,25 +86,6 @@ function Experience() {
           </CardContent>
         </Card>
 
-        <Card className="border-none shadow-lg">
-          <CardHeader>
-            <CardTitle className="text-lg flex items-center gap-2">
-              <Award className="text-chart-1" /> Certifications
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <ul className="flex flex-col gap-2">
-              {certifications.map((cert) => (
-                <li key={cert.name} className="text-sm">
-                  <span className="font-bold">{cert.name}</span>
-                  <span className="block text-xs text-muted-foreground">
-                    {cert.issuer ? `${cert.issuer} · ` : ""}{cert.date}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </CardContent>
-        </Card>
       </div>
     </motion.div>
   )
