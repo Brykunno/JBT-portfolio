@@ -23,9 +23,12 @@ const projects: Project[] = [
     description:
       "An AI-powered exam generator aligned with Bloom’s Taxonomy. I built scalable RESTful APIs in Django REST Framework, managed data storage in MySQL, and secured access with JWT. A React.js frontend talks to the API through Axios, and AI-based question generation is tailored to each cognitive level for effective learning assessment.",
     tags: ["django rest framework", "mysql", "jwt", "react"],
-    content: "/quexgen/login.png",
-    deployed: true,
-    preview: "https://quexgen.online/",
+    content: "/quexgen/admin-dashboard.png",
+    deployed: false,
+    preview: [
+      { image: "/quexgen/admin-dashboard.png", description: "Admin Dashboard" },
+      { image: "/quexgen/login.png", description: "Login Page" },
+    ],
   },
 
   {
