@@ -13,6 +13,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip"
 import { motion } from "framer-motion";
+import { Tilt3D } from "@/components/tilt-3d"
 
 function About() {
 
@@ -67,6 +68,7 @@ function About() {
       </h1>
 
       <div className=" gap-8 mt-5 w-full ">
+        <Tilt3D max={4}>
         <Card className="bg-gradient-to-br from-primary/10 to-accent/10 border-none shadow-lg">
           <CardHeader>
             <CardTitle className='text-lg'>Hey, I'm John Bryan</CardTitle>
@@ -80,6 +82,7 @@ function About() {
             </p>
           </CardContent>
         </Card>
+        </Tilt3D>
       </div>
       </div>
     
@@ -88,11 +91,12 @@ function About() {
 
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 px-5 mb-6 text-left">
       {skillGroups.map((group) => (
-        <Card key={group.title} className="border-none shadow-lg bg-card/80">
-          <CardHeader>
+        <Tilt3D key={group.title} max={10} className="h-full">
+        <Card className="h-full border-none shadow-lg bg-card/80 [transform-style:preserve-3d]">
+          <CardHeader style={{ transform: "translateZ(20px)" }}>
             <CardTitle className="text-base md:text-lg">{group.title}</CardTitle>
           </CardHeader>
-          <CardContent className="flex flex-wrap gap-2">
+          <CardContent className="flex flex-wrap gap-2" style={{ transform: "translateZ(35px)" }}>
             {group.items.map((skill) => (
               <span key={skill} className="text-xs md:text-sm bg-chart-5/30 ring-1 ring-chart-3 rounded-xl px-2 py-1">
                 {skill}
@@ -100,6 +104,7 @@ function About() {
             ))}
           </CardContent>
         </Card>
+        </Tilt3D>
       ))}
     </div>
 

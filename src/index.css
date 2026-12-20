@@ -147,3 +147,12 @@
   --shadow-xl: var(--shadow-xl);
   --shadow-2xl: var(--shadow-2xl);
 }
+/* Extruded 3D lettering: stacked shadows step down and right, darkening with depth. */
+.text-3d {
+  text-shadow:
+    1px 1px 0 color-mix(in oklch, var(--chart-1) 70%, var(--background)),
+    2px 2px 0 color-mix(in oklch, var(--chart-1) 55%, var(--background)),
+    3px 3px 0 color-mix(in oklch, var(--chart-1) 40%, var(--background)),
+    4px 4px 0 color-mix(in oklch, var(--chart-1) 28%, var(--background)),
+    6px 8px 14px color-mix(in oklch, var(--foreground) 25%, transparent);
+}

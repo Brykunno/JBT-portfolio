@@ -3,6 +3,7 @@ import React, { useRef } from "react";
 import { useMotionValueEvent, useScroll } from "motion/react";
 import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
+import { Tilt3D } from "@/components/tilt-3d";
 import { Card,CardContent } from '@/components/ui/card'
 import { Button } from "./ui/button";
 import { View } from "lucide-react";
@@ -178,9 +179,10 @@ export const StickyScroll = ({
         </div>
       </div>
 
+        <Tilt3D max={10} className="sticky top-10 hidden h-70 w-xl lg:block">
         <Card 
         className={cn(
-          "sticky top-10 hidden h-70 w-xl overflow-hidden rounded-lg lg:block hover:shadow-lg group  p-0  cursor-pointer  hover:scale-[1.05] transition-all duration-300",
+          "h-full w-full overflow-hidden rounded-lg hover:shadow-2xl hover:shadow-chart-1/30 group p-0 cursor-pointer transition-shadow duration-300",
           contentClassName,
         )}>
  {/* <Card className='group relative h-full w-full p-0 overflow-hidden cursor-pointer '> */}
@@ -263,6 +265,7 @@ export const StickyScroll = ({
 </div>
   </CardContent>
 </Card>
+        </Tilt3D>
 
      
       {/* <div

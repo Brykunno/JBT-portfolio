@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { BarChart3, GraduationCap } from "lucide-react"
 import { motion } from "motion/react"
+import { Tilt3D } from "@/components/tilt-3d"
 
 // Employer intentionally not named on the site (Bryan's request).
 const experience = [
@@ -55,7 +56,8 @@ function Experience() {
 
       <div className="flex flex-col gap-4">
         {experience.map((job) => (
-          <Card key={job.role + job.period} className="bg-gradient-to-br from-primary/10 to-accent/10 border-none shadow-lg">
+          <Tilt3D key={job.role + job.period} max={4}>
+          <Card className="bg-gradient-to-br from-primary/10 to-accent/10 border-none shadow-lg">
             <CardHeader>
               <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-1">
                 <CardTitle className="text-lg md:text-xl flex items-center gap-2">
@@ -75,6 +77,7 @@ function Experience() {
               </ul>
             </CardContent>
           </Card>
+          </Tilt3D>
         ))}
       </div>
 
