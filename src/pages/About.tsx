@@ -1,179 +1,104 @@
-
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
-
-
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip"
-import { motion } from "framer-motion";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { motion } from "motion/react"
+import { Boxes, Code2, Database, GraduationCap, MapPin, Server, TrendingUp, Wrench } from "lucide-react"
 import { Tilt3D } from "@/components/tilt-3d"
+import { SectionHeading } from "@/components/section-heading"
+import { SkillCube } from "@/components/skill-cube"
+
+// Every fact here comes from Bryan's CV or what he has told us directly.
+const facts = [
+  { icon: TrendingUp, label: "1 yr+ as a data analyst" },
+  { icon: GraduationCap, label: "BS IT · Magna Cum Laude" },
+  { icon: Boxes, label: "Heading into data engineering" },
+  { icon: MapPin, label: "Pangasinan, Philippines" },
+]
+
+// Only data-engineering-relevant skills from the CV.
+const skillGroups = [
+  {
+    title: "Data & Databases",
+    icon: Database,
+    items: ["MySQL", "Database Modeling", "Data Cleaning & Validation", "Report Automation", "Basic Statistics with Python"],
+  },
+  { title: "Languages", icon: Code2, items: ["Python", "SQL"] },
+  { title: "APIs & Backend", icon: Server, items: ["RESTful API Development", "Django REST Framework"] },
+  { title: "Tools", icon: Wrench, items: ["Streamlit", "Power Query", "Excel VBA Macros", "Git"] },
+]
+
+const reveal = {
+  initial: { opacity: 0, y: 24 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, amount: 0.25 },
+}
 
 function About() {
-
-  
-  interface Logos{
-    name:string,
-    logo:string
-  }
-
-  // Only data-engineering-relevant skills from the CV.
-  const logos:Logos[] = [
-    { name:"python", logo:"/icons/python-original.svg" },
-    { name:"mysql", logo:"/icons/mysql-original.svg" },
-    { name:"django-rest-framework", logo:"/icons/djangorest-plain-wordmark.svg" },
-    { name:"git", logo:"/icons/git-original.svg" },
-  ]
-
-  // Repeated so the short list still fills the marquee track on wide screens.
-  const marqueeLogos = Array.from({ length: 6 }, () => logos).flat()
-
-  const skillGroups: { title: string; items: string[] }[] = [
-    {
-      title: "Data & Databases",
-      items: ["MySQL", "Database Modeling", "Data Cleaning & Validation", "Report Automation", "Basic Statistics with Python"],
-    },
-    {
-      title: "Languages",
-      items: ["Python", "SQL"],
-    },
-    {
-      title: "APIs & Backend",
-      items: ["RESTful API Development", "Django REST Framework"],
-    },
-    {
-      title: "Tools",
-      items: ["Streamlit", "Power Query", "Excel VBA Macros", "Git"],
-    },
-  ]
-
   return (
-    
-    <div className='text-center max-w-7xl min-w-2xs '>
-      <motion.div
-  initial={{ opacity: 0, y: 20 }}
-  whileInView={{ opacity: 1, y: 0 }}
-  transition={{ duration: 1, ease: "easeOut" }}
-  viewport={{ once: true, amount: 0.3 }}
->
-      <div className=' max-w-dvh  px-5 mx-auto mb-3'>
-  <h1 className='text-4xl font-bold my-5'>
-          ABOUT ME
-      </h1>
+    <div className="relative w-full max-w-6xl px-3 md:px-5">
+      <div aria-hidden className="section-glow pointer-events-none absolute inset-0 -z-0" />
+      <SectionHeading index="01" label="About" title="ABOUT ME" />
 
-      <div className=" gap-8 mt-5 w-full ">
-        <Tilt3D max={4}>
-        <Card className="bg-gradient-to-br from-primary/10 to-accent/10 border-none shadow-lg">
-          <CardHeader>
-            <CardTitle className='text-lg'>Hey, I'm John Bryan</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-sm md:text-lg text-muted-foreground text-left md:text-center">
-              I'm a Data Analyst growing into Data Engineering. For over a year I've been creating reports for a banking client: cleaning the data, querying it with SQL, and automating report creation with Power Query and VBA macros. That work started with an internship where I analyzed debtor and collection data and built Excel macro reports to track agent productivity and collection performance.
-            </p>
-            <p className="text-sm md:text-lg text-muted-foreground mt-4 text-left md:text-center">
-              Before that, I spent my BS Information Technology degree (Magna Cum Laude) building the systems that produce and serve data: designing MySQL database models, writing RESTful APIs in Django REST Framework and Laravel, and enforcing data validation at the point of entry. I want to bring both sides together by building reliable, well-modeled data pipelines.
-            </p>
-          </CardContent>
-        </Card>
-        </Tilt3D>
-      </div>
-      </div>
-    
-     
-
-
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 px-5 mb-6 text-left">
-      {skillGroups.map((group) => (
-        <Tilt3D key={group.title} max={10} className="h-full">
-        <Card className="h-full border-none shadow-lg bg-card/80 [transform-style:preserve-3d]">
-          <CardHeader style={{ transform: "translateZ(20px)" }}>
-            <CardTitle className="text-base md:text-lg">{group.title}</CardTitle>
-          </CardHeader>
-          <CardContent className="flex flex-wrap gap-2" style={{ transform: "translateZ(35px)" }}>
-            {group.items.map((skill) => (
-              <span key={skill} className="text-xs md:text-sm bg-chart-5/30 ring-1 ring-chart-3 rounded-xl px-2 py-1">
-                {skill}
-              </span>
+      <div className="relative grid grid-cols-1 lg:grid-cols-5 gap-8 items-center">
+        <motion.div {...reveal} transition={{ duration: 0.7 }} className="lg:col-span-2 flex flex-col items-center gap-8">
+          <div className="py-6">
+            <SkillCube size={160} />
+          </div>
+          <div className="grid grid-cols-2 gap-3 w-full max-w-sm">
+            {facts.map((f) => (
+              <div key={f.label} className="flex items-center gap-2 rounded-lg bg-card/70 ring-1 ring-border px-3 py-2">
+                <f.icon className="h-4 w-4 shrink-0 text-chart-1" />
+                <span className="text-[11px] md:text-xs leading-tight">{f.label}</span>
+              </div>
             ))}
-          </CardContent>
-        </Card>
-        </Tilt3D>
-      ))}
-    </div>
+          </div>
+        </motion.div>
 
-    <style>{`
-      @keyframes marquee {
-        0% { transform: translateX(0%); }
-        100% { transform: translateX(-50%); }
-      }
-    `}</style>
-    <div
-      className="hidden md:block relative overflow-hidden max-w-7xl p-4 group [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] [mask-repeat:no-repeat] [mask-size:100%_100%] [-webkit-mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]"
-    >
-      <div
-        className="flex gap-5 w-full flex-nowrap"
-        style={{
-          animation: "marquee 20s linear infinite",
-          animationPlayState: "running"
-        }}
-        onMouseEnter={e => (e.currentTarget.style.animationPlayState = "paused")}
-        onMouseLeave={e => (e.currentTarget.style.animationPlayState = "running")}
-      >
-        {marqueeLogos.map((item, index) => (
-          <Tooltip key={`${item.name}-${index}`}>
-           <TooltipTrigger><Card className="flex-shrink-0 w-28 p-4 cursor-pointer hover:translate-y-[-3px] hover:shadow-2xl shadow-accent-foreground hover:ring-1  transition ease-in duration-200" key={`${item.name}-${index}}`}>
-            <CardContent className="p-0 flex justify-center items-center">
-              <img src={item.logo} alt={item.name} className=" h-8 w-8 md:h-12 md:w-12" />
-            </CardContent>
-          </Card>
-          <TooltipContent>
-    <p>{item.name}</p>
-  </TooltipContent>
-          </TooltipTrigger>
-          </Tooltip>
+        <motion.div {...reveal} transition={{ duration: 0.7, delay: 0.15 }} className="lg:col-span-3">
+          <Tilt3D max={4}>
+            <Card className="relative overflow-hidden bg-gradient-to-br from-primary/10 to-accent/10 border-none shadow-lg">
+              <div aria-hidden className="absolute left-0 top-0 h-full w-1 bg-gradient-to-b from-chart-1 via-chart-3 to-transparent" />
+              <CardHeader>
+                <CardTitle className="text-xl md:text-2xl">
+                  Hey, I'm <span className="text-chart-1">John Bryan</span>
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4 text-sm md:text-base text-muted-foreground leading-relaxed">
+                <p>
+                  I'm a <span className="text-chart-1 font-bold">Data Analyst</span> growing into{" "}
+                  <span className="text-chart-1 font-bold">Data Engineering</span>. For over a year I've been creating reports for a banking client: cleaning the data, querying it with SQL, and automating report creation with Power Query and VBA macros. That work started with an internship where I analyzed debtor and collection data and built Excel macro reports to track agent productivity and collection performance.
+                </p>
+                <p>
+                  Before that, I spent my BS Information Technology degree (Magna Cum Laude) building the systems that produce and serve data: designing MySQL database models, writing RESTful APIs in Django REST Framework and Laravel, and enforcing data validation at the point of entry. I want to bring both sides together by building reliable, well-modeled data pipelines.
+                </p>
+              </CardContent>
+            </Card>
+          </Tilt3D>
+        </motion.div>
+      </div>
+
+      <h2 className="relative mt-14 mb-5 text-center text-lg md:text-xl font-bold tracking-widest text-chart-2">SKILLS</h2>
+      <div className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-left">
+        {skillGroups.map((group, i) => (
+          <motion.div key={group.title} {...reveal} transition={{ duration: 0.5, delay: i * 0.1 }} className="h-full">
+            <Tilt3D max={10} className="h-full">
+              <Card className="h-full border-none shadow-lg bg-card/80 [transform-style:preserve-3d]">
+                <CardHeader style={{ transform: "translateZ(20px)" }}>
+                  <div className="h-10 w-10 rounded-lg bg-chart-1/15 ring-1 ring-chart-3 flex items-center justify-center mb-2">
+                    <group.icon className="h-5 w-5 text-chart-1" />
+                  </div>
+                  <CardTitle className="text-base md:text-lg">{group.title}</CardTitle>
+                </CardHeader>
+                <CardContent className="flex flex-wrap gap-2" style={{ transform: "translateZ(35px)" }}>
+                  {group.items.map((skill) => (
+                    <span key={skill} className="text-xs bg-chart-5/20 ring-1 ring-chart-3 rounded-xl px-2 py-1">
+                      {skill}
+                    </span>
+                  ))}
+                </CardContent>
+              </Card>
+            </Tilt3D>
+          </motion.div>
         ))}
       </div>
-    </div>
-
-
-<div className="md:hidden max-w-full mb-10">
-  <div className="flex flex-wrap gap-4 justify-center">
-    {[...logos].map((item, index) => (
-      <Tooltip key={`${item.name}-${index}`}>
-        <TooltipTrigger>
-          <Card className="flex-1 flex-shrink-0 w-24 sm:w-28 p-4 cursor-pointer hover:translate-y-[-3px] hover:shadow-2xl shadow-accent-foreground hover:ring-1 transition ease-in duration-200">
-            <CardContent className="p-0 flex justify-center items-center">
-              <img
-                src={item.logo}
-                alt={item.name}
-                className="h-8 w-8 sm:h-12 sm:w-12"
-              />
-            </CardContent>
-          </Card>
-        </TooltipTrigger>
-        <TooltipContent>
-          <p>{item.name}</p>
-        </TooltipContent>
-      </Tooltip>
-    ))}
-  </div>
-</div>
-
-
-
-    
-
-
-</motion.div>
-
-
     </div>
   )
 }

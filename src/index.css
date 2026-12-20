@@ -156,3 +156,24 @@
     4px 4px 0 color-mix(in oklch, var(--chart-1) 28%, var(--background)),
     6px 8px 14px color-mix(in oklch, var(--foreground) 25%, transparent);
 }
+
+/* Tumbling skill cube in the About section. */
+@keyframes skill-cube-spin {
+  0%   { transform: rotateX(-20deg) rotateY(0deg); }
+  25%  { transform: rotateX(-20deg) rotateY(-90deg); }
+  50%  { transform: rotateX(-20deg) rotateY(-180deg); }
+  62%  { transform: rotateX(-110deg) rotateY(-180deg); }
+  75%  { transform: rotateX(-20deg) rotateY(-270deg); }
+  87%  { transform: rotateX(70deg) rotateY(-270deg); }
+  100% { transform: rotateX(-20deg) rotateY(-360deg); }
+}
+.skill-cube { animation: skill-cube-spin 16s ease-in-out infinite; }
+.skill-cube-scene:hover .skill-cube { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .skill-cube { animation: none; transform: rotateX(-20deg) rotateY(-30deg); }
+}
+
+/* Soft glow behind section content. */
+.section-glow {
+  background: radial-gradient(ellipse at center, color-mix(in oklch, var(--chart-1) 12%, transparent), transparent 70%);
+}

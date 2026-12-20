@@ -1,4 +1,5 @@
 import { StickyScroll } from '@/components/sticky-scroll-reveal'
+import { SectionHeading } from '@/components/section-heading'
 
 function Projects() {
 const projects = [
@@ -87,12 +88,12 @@ const projects = [
 
   return (
     <div className=' '>
-      <h1 className='text-4xl font-bold mb-5 text-center'>
-          MY PROJECTS
-      </h1>
-      <p className='text-center text-muted-foreground max-w-2xl mx-auto px-4 mb-2'>
-        Systems where I designed the data model, validated the data coming in, and served it through APIs.
-      </p>
+      <SectionHeading
+        index="03"
+        label="Projects"
+        title="MY PROJECTS"
+        subtitle="Systems where I designed the data model, validated the data coming in, and served it through APIs."
+      />
       <div className='max-w-screen'>
 
 
