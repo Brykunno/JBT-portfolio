@@ -1,5 +1,6 @@
 import { motion } from "motion/react"
 import { Database, Filter, ShieldCheck, Boxes, Send } from "lucide-react"
+import { Tilt3D } from "@/components/tilt-3d"
 
 // The stages mirror what the CV shows Bryan doing with data:
 // querying it, cleaning and validating it, modeling it, and serving it through APIs.
@@ -14,7 +15,8 @@ const stages = [
 export function DataPipeline() {
   return (
     <div className="w-full max-w-4xl mx-auto mt-10 px-2" aria-label="Data pipeline: query, clean, validate, model, serve">
-      <div className="flex flex-nowrap items-start justify-center">
+      <Tilt3D max={12} glare={false}>
+      <div className="flex flex-nowrap items-start justify-center py-2 [transform-style:preserve-3d]">
         {stages.map((stage, i) => {
           const Icon = stage.icon
           return (
@@ -23,9 +25,12 @@ export function DataPipeline() {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 + i * 0.15, duration: 0.5 }}
-                className="flex flex-col items-center w-16 sm:w-20 md:w-28"
+                className="flex flex-col items-center w-16 sm:w-20 md:w-28 [transform-style:preserve-3d]"
               >
-                <div className="relative h-11 w-11 md:h-14 md:w-14 rounded-xl bg-card ring-1 ring-chart-3 shadow-lg flex items-center justify-center">
+                <div
+                  className="relative h-11 w-11 md:h-14 md:w-14 rounded-xl bg-card ring-1 ring-chart-3 shadow-xl shadow-chart-1/20 flex items-center justify-center"
+                  style={{ transform: "translateZ(40px)" }}
+                >
                   <Icon className="text-chart-1 h-5 w-5 md:h-6 md:w-6" />
                   <motion.span
                     className="absolute inset-0 rounded-xl ring-2 ring-chart-1"
@@ -51,6 +56,7 @@ export function DataPipeline() {
           )
         })}
       </div>
+      </Tilt3D>
     </div>
   )
 }
@@ -70,10 +76,13 @@ export function HeroStats() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1 + i * 0.1, duration: 0.5 }}
-          className="rounded-lg bg-card/70 ring-1 ring-border px-3 py-3 text-center"
         >
-          <div className="text-2xl md:text-3xl font-bold text-chart-1">{s.value}</div>
-          <div className="text-[11px] md:text-xs text-muted-foreground">{s.label}</div>
+          <Tilt3D max={14} className="h-full">
+            <div className="h-full rounded-lg bg-card/70 ring-1 ring-border px-3 py-3 text-center [transform-style:preserve-3d]">
+              <div className="text-2xl md:text-3xl font-bold text-chart-1" style={{ transform: "translateZ(30px)" }}>{s.value}</div>
+              <div className="text-[11px] md:text-xs text-muted-foreground" style={{ transform: "translateZ(15px)" }}>{s.label}</div>
+            </div>
+          </Tilt3D>
         </motion.div>
       ))}
     </div>

@@ -2,6 +2,10 @@ import { Button } from '@/components/ui/button'
 import { ArrowDown, Download } from 'lucide-react'
 import Typewriter from "typewriter-effect"
 import { DataPipeline, HeroStats } from "@/components/data-pipeline"
+import { lazy, Suspense } from "react"
+
+// three.js is loaded in its own chunk so the text paints first.
+const DataCube3D = lazy(() => import("@/components/data-cube-3d"))
 
 function Hero() {
   const downloadCV=()=>{
@@ -45,10 +49,14 @@ const socials = [{
 },
 ]
   return (
-    <div className='pt-16 md:pt-10'>
+    <div className='relative pt-16 md:pt-10'>
+      <div aria-hidden className='pointer-events-none absolute left-1/2 -translate-x-1/2 -top-10 h-[34rem] md:h-[40rem] w-[min(100vw,56rem)] opacity-60'>
+        <Suspense fallback={null}>
+          <DataCube3D />
+        </Suspense>
+      </div>
 
-
-      <div className='flex flex-1 justify-center'>
+      <div className='relative flex flex-1 justify-center'>
         <div className='text-center'>
 
     <div className="md:text-5xl text-3xl text-chart-2 my-3">
@@ -80,7 +88,7 @@ const socials = [{
       />
     </div>
        
-            <h1 className='md:text-4xl text-lg text-chart-2'>Hi, I'm<span className='font-bold text-chart-1'> John Bryan Tisado</span></h1>
+            <h1 className='md:text-4xl text-lg text-chart-2'>Hi, I'm<span className='font-bold text-chart-1 text-3d'> John Bryan Tisado</span></h1>
             <h2 className='md:text-4xl text-lg text-chart-2'><span className='font-bold text-chart-1'>Data Analyst</span> building toward <span className='font-bold text-chart-1'>Data Engineering</span></h2>
             <p className='mt-4 max-w-2xl mx-auto text-sm md:text-lg text-muted-foreground'>
               I clean, validate and report on data, and I build the databases and RESTful APIs that move it.
@@ -120,8 +128,10 @@ const socials = [{
       </div>
 
 
-      <DataPipeline />
-      <HeroStats />
+      <div className='relative'>
+        <DataPipeline />
+        <HeroStats />
+      </div>
 
       {/* <div className='flex flex-1 justify-center '>
   <div className='bg-blue-500 h-[500px] w-[500px] rounded-[50%]'>

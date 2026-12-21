@@ -8,6 +8,8 @@ import { Button } from "@/components/ui/button";
 import emailjs from "@emailjs/browser";
 import { toast } from "sonner"
 import { Mail, Linkedin, Github, MapPin, Download } from "lucide-react"
+import { SectionHeading } from "@/components/section-heading"
+import { Tilt3D } from "@/components/tilt-3d"
 
 
 function Contact() {
@@ -46,18 +48,21 @@ function Contact() {
 
   return (
     <div className="px-3 w-full max-w-5xl">
-      <h1 className="text-4xl font-bold my-5 text-center">LET'S WORK TOGETHER</h1>
-      <p className="text-center text-muted-foreground max-w-2xl mx-auto mb-6">
-        Open to data analyst and junior data engineering roles. Send a message or reach me directly.
-      </p>
+      <SectionHeading
+        index="04"
+        label="Contact"
+        title="LET'S WORK TOGETHER"
+        subtitle="Open to data analyst and junior data engineering roles. Send a message or reach me directly."
+      />
     <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
-    <Card className="md:col-span-2 bg-gradient-to-br from-primary/10 to-accent/10 border-none shadow-lg">
-      <CardContent className="flex flex-col gap-5">
+    <Tilt3D max={6} className="md:col-span-2">
+    <Card className="h-full bg-gradient-to-br from-primary/10 to-accent/10 border-none shadow-lg">
+      <CardContent className="flex flex-1 flex-col justify-center gap-5">
         {details.map((d) => {
           const Icon = d.icon
           const body = (
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-lg bg-card ring-1 ring-chart-3 flex items-center justify-center shrink-0">
+              <div className="h-10 w-10 rounded-lg bg-card ring-1 ring-chart-3 shadow-[0_0_14px_color-mix(in_oklch,var(--chart-1)_35%,transparent)] flex items-center justify-center shrink-0">
                 <Icon className="h-5 w-5 text-chart-1" />
               </div>
               <div className="min-w-0">
@@ -79,8 +84,9 @@ function Contact() {
         </a>
       </CardContent>
     </Card>
+    </Tilt3D>
 
-    <Card className="md:col-span-3">
+    <Card className="md:col-span-3 shadow-lg ring-1 ring-chart-3/40">
       <CardContent>
         <form ref={formRef} onSubmit={submitEmail}>
           <div className="mb-3">
